@@ -170,7 +170,8 @@ alert("Copied!");
 </script>
 </body>
 </html>`;
-if(request.method==="GET"){
+
+  if(request.method==="GET"){
 return new Response(html,{headers:{"Content-Type":"text/html;charset=UTF-8"}});
 }
 if(request.method==="POST"){
@@ -179,18 +180,22 @@ const{theme,course,topic,mode}=await request.json();
 const sub=topic||course;
 let p="";
 if(mode==="mcq"){
-p="You are an Ethiopian Pharmacy COC examiner. Create 5 hard case-based COC MCQs (A-D) in English on: "+sub+". Include patient age, specific pathogen/etiology, diagnostic test values with standard lab reference ranges, and drug contraindications. Give the Correct Answer and detailed explanation for every option at the end.";
+p="You are an Ethiopian Pharmacy COC examiner. Create 5 hard case-based COC MCQs (A-D) in English on: "+sub+". Include patient age, specific pathogen/etiology, diagnostic test values with standard lab reference ranges, exact dosing frequency in hours, treatment duration in days, and drug contraindications. Give the Correct Answer and detailed explanation for every option at the end.";
 }else if(theme.includes("Dose")){
 p="You are a Pharmacy Calculation Professor. Write a complete step-by-step guide in English for: "+sub+". Include: 1. Formulas & Conversions. 2. 4 Worked Examples (easy to hard). 3. Rounding & Clinical Safety Rules. 4. 2 Practice COC MCQs with full solutions.";
 }else{
 p=[
 "You are an Ethiopian Clinical Pharmacist & Infectious Disease Professor.",
-"Write an exhaustive From Cause to Cure COC study note in English for: "+sub+". Apply every section strictly to ALL age groups:",
+"Write an exhaustive From Cause to Cure COC study note in English for: "+sub+". Apply every rule below strictly to ALL diseases and ALL age groups without exception:",
 "1. ETIOLOGY & AGE-GROUP BREAKDOWN (CAUSE): Break down Bacterial, Viral, Fungal, Parasitic, and Non-infectious causes separately. Map exact organisms/causes to every age group: Neonates (0-28d), Infants (1-23m), Children (2-18y), Adults (18-50y), Elderly (>50y), and Special Risk Groups (HIV, Pregnancy, Nosocomial).",
 "2. PATHOPHYSIOLOGY: Step-by-step mechanism from trigger to organ damage.",
 "3. CLINICAL PRESENTATION & AGE-STRATIFIED DIAGNOSTIC TESTS (WITH LAB REFERENCE RANGES): Signs/symptoms by age; Exact diagnostic tests required for EACH age group (Neonates, Infants, Children, Adults, Elderly, Pregnancy) with full interpretation and Standard Laboratory Reference Ranges (WBC, CSF/fluid analysis, protein, glucose, cultures, imaging).",
 "4. GOALS OF THERAPY & CURE CRITERIA: Stabilization goals and definitive cure criteria.",
-"5. COMPREHENSIVE MANAGEMENT (Ethiopian STG & International Guidelines): Empirical therapy by age/pathogen; FIRST-LINE DRUG THERAPY for every age group & subtype (Drug Name, Dose adult & pediatric mg/kg, Frequency, Route, Duration of Treatment, Contraindications); SECOND-LINE & ALTERNATIVE DRUG THERAPY (for failure/resistance/allergy with Dose, Frequency, Route, Duration, Contraindications); Adjunctive & Non-Pharmacological therapy; Special Populations (Pregnancy, Lactation, Renal/Hepatic).",
+"5. COMPREHENSIVE MANAGEMENT (Ethiopian STG & International Guidelines):",
+"- Empirical therapy by age & pathogen.",
+"- FIRST-LINE DRUG THERAPY (for every age group & subtype): For EVERY drug, explicitly write: (a) Drug Name, (b) Exact Dose (Adult mg/g AND Pediatric/Neonatal mg/kg/dose or mg/kg/day), (c) Exact Dosing Interval in Hours (e.g., every 6 hours, every 8 hours, every 12 hours, every 24 hours), (d) Route (IV, IM, PO), (e) Exact Duration of Treatment in Days/Weeks (e.g., for 7 days, for 10-14 days, for 21 days), and (f) Contraindications.",
+"- SECOND-LINE & ALTERNATIVE DRUG THERAPY (for failure, resistance, or allergy): For EVERY alternative drug, explicitly write: (a) Drug Name, (b) Exact Dose (Adult & Pediatric mg/kg), (c) Exact Dosing Interval in Hours (every X hours), (d) Route, (e) Exact Duration of Treatment in Days/Weeks, and (f) Contraindications.",
+"- Adjunctive & Non-Pharmacological therapy; Special Populations (Pregnancy, Lactation, Renal/Hepatic).",
 "6. PHARMACOLOGY, CONTRAINDICATIONS, MONITORING & COC TRAPS: MOA, major ADRs, absolute & relative Contraindications, drug interactions, counseling, monitoring to cure, and COC exam traps.",
 "(If non-disease like Pharmaceutics, Analysis, Supply Management, or Law, provide full mechanisms, formulas, legal articles, and COC exam traps)."
 ].join("\n");
@@ -210,5 +215,6 @@ status:500,headers:{"Content-Type":"application/json"}
 }
 }
 };
+  
 
     
