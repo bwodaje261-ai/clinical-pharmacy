@@ -1,1 +1,6 @@
+{
+  "name": "pharmaceutical-care-bot",
+  "main": "index.js",
+  "compatibility_date": "2024-12-01"
+}
 
