@@ -7,69 +7,18 @@ export default {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pharmacy COC Master V4</title>
 <style>
-body{
-  font-family:sans-serif;
-  background:#eef3f2;
-  margin:0;
-  padding:10px;
-  color:#222;
-}
-.hdr{
-  background:#0a5c44;
-  color:#fff;
-  padding:16px;
-  border-radius:10px 10px 0 0;
-  text-align:center;
-}
-.hdr h2{margin:0;font-size:18px;}
-.hdr p{margin:4px 0 0;font-size:12px;opacity:.9;}
-.box{
-  background:#fff;
-  padding:16px;
-  border-radius:0 0 10px 10px;
-  max-width:750px;
-  margin:auto;
-}
-label{
-  font-weight:700;
-  display:block;
-  margin-top:10px;
-  color:#0a5c44;
-  font-size:13px;
-}
-select,input,button{
-  width:100%;
-  padding:11px;
-  margin-top:5px;
-  border-radius:7px;
-  font-size:14px;
-  box-sizing:border-box;
-  border:1px solid #ccc;
-}
-button{
-  background:#0a5c44;
-  color:#fff;
-  border:none;
-  font-weight:700;
-  cursor:pointer;
-  margin-top:14px;
-}
-button:disabled{background:#88b5a8;}
-.res{
-  margin-top:16px;
-  padding:14px;
-  background:#f8fbfa;
-  border-left:4px solid #0a5c44;
-  border-radius:5px;
-  display:none;
-  line-height:1.6;
-  font-size:14px;
-  white-space:pre-wrap;
-  word-wrap:break-word;
-  overflow-wrap:break-word;
-}
-.qbtn{background:#d97706;margin-top:10px;}
-.cbtn{background:#1e2d3b;margin-top:8px;}
+body{font-family:sans-serif;background:#eef3f2;margin:0;padding:10px;color:#222}
+.hdr{background:#0a5c44;color:#fff;padding:16px;border-radius:10px 10px 0 0;text-align:center}
+.hdr h2{margin:0;font-size:18px}
+.hdr p{margin:4px 0 0;font-size:12px;opacity:.9}
+.box{background:#fff;padding:16px;border-radius:0 0 10px 10px;max-width:750px;margin:auto}
+label{font-weight:700;display:block;margin-top:10px;color:#0a5c44;font-size:13px}
+select,input,button{width:100%;padding:11px;margin-top:5px;border-radius:7px;font-size:14px;box-sizing:border-box;border:1px solid #ccc}
+button{background:#0a5c44;color:#fff;border:none;font-weight:700;cursor:pointer;margin-top:14px}
+button:disabled{background:#88b5a8}
+.res{margin-top:16px;padding:14px;background:#f8fbfa;border-left:4px solid #0a5c44;border-radius:5px;display:none;line-height:1.6;font-size:14px;white-space:pre-wrap;word-wrap:break-word}
+.qbtn{background:#d97706;margin-top:10px}
+.cbtn{background:#1e2d3b;margin-top:8px}
 </style>
 </head>
 <body>
@@ -180,9 +129,7 @@ const c=document.getElementById("course");
 c.innerHTML="";
 db[t].forEach(x=>{
 const o=document.createElement("option");
-o.value=x;
-o.innerText=x;
-c.appendChild(o);
+o.value=x;o.innerText=x;c.appendChild(o);
 });
 }
 upd();
@@ -223,9 +170,7 @@ alert("Copied!");
 </body>
 </html>`;
 if(request.method==="GET"){
-return new Response(html,{
-headers:{"Content-Type":"text/html;charset=UTF-8"}
-});
+return new Response(html,{headers:{"Content-Type":"text/html;charset=UTF-8"}});
 }
 if(request.method==="POST"){
 try{
@@ -233,38 +178,34 @@ const{theme,course,topic,mode}=await request.json();
 const sub=topic||course;
 let p="";
 if(mode==="mcq"){
-p="You are an Ethiopian Pharmacy COC/Exit Exam examiner. "+
-"Create 5 hard case-based COC MCQs (A-D) in English on: "+sub+
-" ("+theme+" - "+course+"). "+
-"Include patient age, specific pathogen/etiology, and standard lab reference ranges. "+
-"At the end, give the Correct Answer and detailed step-by-step explanation for every option.";
+p="You are an Ethiopian Pharmacy COC examiner. Create 5 hard case-based COC MCQs (A-D) in English on: "+sub+". Include patient age, specific pathogen/etiology, and standard lab reference ranges. Give the Correct Answer and detailed explanation for every option at the end.";
 }else if(theme.includes("Dose")){
-p="You are a Pharmacy Calculation Professor. "+
-"Write a complete step-by-step guide in English for "+sub+" ("+course+"). "+
-"Include: 1. Formulas & Conversions. "+
-"2. 4 Worked Examples (easy to hard). "+
-"3. Rounding & Clinical Safety Rules. "+
-"4. 2 Practice COC MCQs with full solutions.";
+p="You are a Pharmacy Calculation Professor. Write a complete step-by-step guide in English for: "+sub+". Include: 1. Formulas & Conversions. 2. 4 Worked Examples (easy to hard). 3. Rounding & Clinical Safety Rules. 4. 2 Practice COC MCQs with full solutions.";
 }else{
-p="You are an Ethiopian Clinical Pharmacist & Infectious Disease Professor. "+
-"Write an exhaustive, textbook-level From Cause to Cure COC study note in English for "+sub+
-" ("+theme+" - "+course+"). Do not skip or summarize anything:\n\n"+
-"1. DETAILED ETIOLOGY, MICROBIOLOGY & AGE-GROUP BREAKDOWN (CAUSE):\n"+
-"- Break down ALL causative categories separately: Bacterial, Viral, Fungal, Parasitic, "+
-"and Non-infectious/Autoimmune/Drug-induced causes (as applicable to "+sub+").\n"+
-"- AGE-SPECIFIC PATHOGEN & CAUSE MAPPING: Explicitly list which specific organism/cause "+
-"affects which exact age group and risk group: Neonates (0-28 days), Infants (1-23 months), "+
-"Children (2-18 years), Adults (18-50 years), Elderly (>50-65 years), and Special Risk Groups "+
-"(Immunocompromised/HIV, Pregnancy, Post-surgery/trauma, Nosocomial vs Community-acquired).\n"+
-"- Risk Factors & Classification.\n\n"+
-"2. DETAILED PATHOPHYSIOLOGY:\n"+
-"- Step-by-step mechanism from entry/trigger to cellular/organ damage and symptoms.\n\n"+
-"3. CLINICAL PRESENTATION, DIAGNOSTICS & LAB REFERENCE RANGES:\n"+
-"- Classic signs/symptoms stratified by age group.\n"+
-"- Gold-standard diagnostic tests and full interpretation with Standard Laboratory Reference Ranges "+
-"(WBC, differential, CSF/fluid analysis, protein, glucose, cultures, imaging, biomarkers).\n\n"+
-"4. GOALS OF THERAPY & CURE CRITERIA:\n"+
-"- Short-term stabilization goals and definitive clinical/microbiological cure criteria.\n\n"+
-"5. COMPREHENSIVE MANAGEMENT (Ethiopian STG & International Guidelines):\n"+
-"- Empirical Therapy stratified by Age Group & Pathogen Category (Bacterial vs Viral vs Fungal vs Parasitic).\n"+
-"- Targeted FIRST-LINE DRUG THERAPY for each specific organism/subtype: Exact drug names, "+
+p=[
+"You are an Ethiopian Clinical Pharmacist & Infectious Disease Professor.",
+"Write an exhaustive From Cause to Cure COC study note in English for: "+sub+".",
+"1. ETIOLOGY & AGE-GROUP BREAKDOWN (CAUSE): Break down Bacterial, Viral, Fungal, Parasitic, and Non-infectious causes separately. Map exact organisms/causes to age groups: Neonates (0-28d), Infants (1-23m), Children (2-18y), Adults (18-50y), Elderly (>50y), and Special Risk Groups (HIV, Pregnancy, Nosocomial).",
+"2. PATHOPHYSIOLOGY: Step-by-step mechanism from trigger to organ damage.",
+"3. CLINICAL PRESENTATION, DIAGNOSTICS & LAB REFERENCE RANGES: Signs/symptoms by age, diagnostic tests, and standard lab reference ranges (WBC, CSF/fluid analysis, protein, glucose, cultures).",
+"4. GOALS OF THERAPY & CURE CRITERIA: Stabilization goals and definitive cure criteria.",
+"5. MANAGEMENT (Ethiopian STG & International Guidelines): Empirical therapy by age/pathogen; Targeted 1st-line drugs (adult & pediatric mg/kg doses, route, duration); 2nd-line/alternative drugs (for resistance/allergy); Adjunctive/non-pharmacological therapy; Special populations (Pregnancy, Renal/Hepatic).",
+"6. PHARMACOLOGY, MONITORING & COC TRAPS: MOA, major ADRs, contraindications, drug interactions, counseling, monitoring to cure, and COC exam traps.",
+"(If non-disease like Pharmaceutics, Analysis, Supply Management, or Law, provide full mechanisms, formulas, legal articles, and COC exam traps)."
+].join("\n");
+}
+const ai=await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast",{
+messages:[{role:"user",content:p}],
+max_tokens:4096
+});
+return new Response(JSON.stringify({out:ai.response}),{
+headers:{"Content-Type":"application/json"}
+});
+}catch(e){
+return new Response(JSON.stringify({error:e.message}),{
+status:500,headers:{"Content-Type":"application/json"}
+});
+}
+}
+}
+};
