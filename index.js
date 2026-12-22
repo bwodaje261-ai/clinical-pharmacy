@@ -107,6 +107,9 @@ o.value=x;o.innerText=x;c.appendChild(o);
 });
 }
 upd();
+function fmt(s){
+return s.split("**").map((p,i)=>i%2===1?"<strong>"+p+"</strong>":p).join("");
+}
 async function gen(mode){
 const b=mode==="note"?document.getElementById("btn"):document.getElementById("qBtn");
 const box=mode==="note"?document.getElementById("nBox"):document.getElementById("qBox");
@@ -127,7 +130,7 @@ body:JSON.stringify({theme,course,topic,mode})
 });
 const d=await r.json();
 if(d.error)throw new Error(d.error);
-txt.innerHTML=d.out.replace(/\\*\\*(.*?)\\*\\*/g,"<strong>$1</strong>");
+txt.innerHTML=fmt(d.out);
 box.style.display="block";
 }catch(e){alert("Error: "+e.message);}
 b.disabled=false;
@@ -182,4 +185,3 @@ status:500,headers:{"Content-Type":"application/json"}
 }
 }
 };
-
