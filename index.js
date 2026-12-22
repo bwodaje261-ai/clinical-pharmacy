@@ -5,7 +5,7 @@ export default {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pharmacy COC Master</title>
+<title>Pharmacy COC Master V2</title>
 <style>
 body{font-family:sans-serif;background:#eef3f2;margin:0;padding:10px;color:#222}
 .hdr{background:#0a5c44;color:#fff;padding:16px;border-radius:10px 10px 0 0;text-align:center}
@@ -23,7 +23,7 @@ button:disabled{background:#88b5a8}
 </head>
 <body>
 <div class="hdr">
-<h2>Pharmacy COC & Exit Exam Master</h2>
+<h2>Pharmacy COC Master V2</h2>
 <p>Unlimited Disease-to-Cure + 1st/Alternative Drugs + Dose Math</p>
 </div>
 <div class="box">
