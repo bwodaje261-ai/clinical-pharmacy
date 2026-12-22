@@ -171,7 +171,7 @@ alert("Copied!");
 </body>
 </html>`;
 
- if(request.method==="GET"){
+    if(request.method==="GET"){
 return new Response(html,{
 headers:{"Content-Type":"text/html;charset=UTF-8"}
 });
@@ -185,8 +185,8 @@ if(mode==="mcq"){
 p=[
 "You are an Ethiopian Pharmacy COC examiner.",
 "Create 5 hard case-based COC MCQs (A-D) in English on: " + sub + ".",
-"Include patient age (including neonates 0-28d & infants 1-23m),",
-"specific pathogen, diagnostic tests with Age-Specific Lab Reference Ranges,",
+"Include patient age (including neonates 0-28d & infants 1-23m), clinical presentation,",
+"specific pathogen/cause, diagnostic tests with Age-Specific Lab Reference Ranges,",
 "exact dose (mg/kg), interval in hours, duration in days, and contraindications.",
 "At the end, give the Correct Answer and detailed explanation for every option."
 ].join(" ");
@@ -203,20 +203,29 @@ p=[
 p=[
 "You are an Ethiopian Clinical Pharmacist & Infectious Disease Professor.",
 "Write an exhaustive From Cause to Cure COC study note in English for: " + sub + ".",
-"Apply every rule strictly to ALL diseases and ALL age groups:",
-"1. ETIOLOGY & AGE-GROUP BREAKDOWN (CAUSE):",
-"- Separate Bacterial, Viral, Fungal, Parasitic, and Non-infectious causes.",
-"- Map exact organisms/causes to: Neonates (0-28d), Infants (1-23m),",
+"Apply every section strictly to ALL diseases and ALL age groups without skipping:",
+"1. DETAILED CAUSE, ETIOLOGY & AGE-GROUP BREAKDOWN:",
+"- Separate Bacterial, Viral, Fungal, Parasitic, Genetic, Autoimmune, and Drug-induced causes.",
+"- Map exact organisms/causes and risk factors to: Neonates (0-28d), Infants (1-23m),",
 "Children (2-18y), Adults (18-50y), Elderly (>50y), HIV, and Pregnancy.",
-"2. PATHOPHYSIOLOGY: Step-by-step mechanism from trigger to organ damage.",
-"3. DIAGNOSTIC TESTS & AGE-SPECIFIC LABORATORY REFERENCE RANGES:",
+"2. DETAILED PATHOPHYSIOLOGY:",
+"- Step-by-step cellular, biochemical, and hemodynamic mechanism from initial trigger/entry",
+"to tissue injury, organ dysfunction, and systemic complications.",
+"3. SIGNS AND SYMPTOMS (STRATIFIED BY AGE GROUP):",
+"- Explicitly separate Subjective Symptoms (what patient/caregiver reports) and",
+"Objective Physical Signs (vital signs, physical exam findings) for:",
+"[A] Neonates (0-28d) & Infants (1-23m), [B] Children (2-18y), [C] Adults & Elderly.",
+"4. CLINICAL PRESENTATION & DISEASE SEVERITY STAGING:",
+"- Typical vs. Atypical clinical presentations, Mild/Moderate/Severe classification,",
+"and Red-Flag / Emergency complications.",
+"5. DIAGNOSTIC TESTS & AGE-SPECIFIC LABORATORY REFERENCE RANGES:",
 "- List exact diagnostic tests required for EACH age group:",
 "Neonates (0-28d), Infants (1-23m), Children (2-18y), Adults, Elderly, Pregnancy.",
 "- Provide complete Age-Specific Standard Lab Reference Ranges for EVERY test",
-"(e.g., Neonatal vs Infant vs Adult WBC, neutrophils, Hb, platelets, CSF WBC,",
+"(Neonatal vs Infant vs Adult WBC, neutrophils, Hb, platelets, CSF WBC,",
 "CSF protein, CSF glucose, serum glucose, CRP, procalcitonin, LFTs, RFTs, cultures).",
-"4. GOALS OF THERAPY & CURE CRITERIA: Stabilization & definitive cure criteria.",
-"5. COMPREHENSIVE MANAGEMENT (Ethiopian STG & International Guidelines):",
+"6. GOALS OF THERAPY & CURE CRITERIA: Stabilization & definitive cure criteria.",
+"7. COMPREHENSIVE MANAGEMENT (Ethiopian STG & International Guidelines):",
 "- Empirical therapy by age group & pathogen.",
 "- FIRST-LINE DRUG THERAPY (MUST write separate sections for: [A] Neonates 0-28 days",
 "split by <7 days vs >=7 days and weight <2kg vs >=2kg, [B] Infants 1-23 months,",
@@ -230,7 +239,7 @@ p=[
 "in Neonates, Infants, Children, Adults): Write Drug Name, Exact Dose (mg/kg),",
 "Frequency in Hours (every X hours), Route, Duration (for X days), and Contraindications.",
 "- Adjunctive & Non-Pharmacological therapy; Pregnancy, Lactation, Renal/Hepatic.",
-"6. PHARMACOLOGY, CONTRAINDICATIONS, MONITORING & COC TRAPS:",
+"8. PHARMACOLOGY, CONTRAINDICATIONS, MONITORING & COC TRAPS:",
 "- MOA, major ADRs (neonatal/infant toxicities like kernicterus, gray baby syndrome),",
 "absolute/relative Contraindications, drug interactions, counseling, monitoring to cure,",
 "and Ethiopian Pharmacy COC exam traps.",
@@ -253,7 +262,5 @@ status:500,headers:{"Content-Type":"application/json"}
 }
 }
 };
-   
-  
 
-    
+ 
